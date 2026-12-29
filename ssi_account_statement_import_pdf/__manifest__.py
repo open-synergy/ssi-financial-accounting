@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "SSI PDF Statement Import",
-    "version": "14.0.1.0.0",
+    "version": "14.0.1.0.1",
     "summary": "Import bank statements from PDF files using configurable Python parsers",
     "category": "Accounting",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
