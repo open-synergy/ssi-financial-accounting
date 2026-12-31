@@ -1,9 +1,9 @@
 # Post Bank Statement
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Bank Statements\
-> **Actor:** user in group \_Bank Statement — User*\
+> **Actor:** user in group _Bank Statement — User_\
 > **State:** `open` → `posted`\
 > **Requires:** `01-create`
 

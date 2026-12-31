@@ -1,9 +1,9 @@
 # Print Cash Register
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Cash Registers\
-> **Actor:** user in group \_Cash Register — Viewer*\
+> **Actor:** user in group _Cash Register — Viewer_\
 > **Requires:** `01-create`
 
 ## Pre-Condition

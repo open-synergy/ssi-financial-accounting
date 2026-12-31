@@ -1,9 +1,9 @@
 # Reset to New — Cash Register
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Cash Registers\
-> **Actor:** user in group \_Cash Register — Validator*\
+> **Actor:** user in group _Cash Register — Validator_\
 > **State:** `posted` → `open`\
 > **Requires:** `04-post`
 

@@ -1,9 +1,9 @@
 # Validate Bank Statement
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Bank Statements\
-> **Actor:** user in group \_Bank Statement — Validator*\
+> **Actor:** user in group _Bank Statement — Validator_\
 > **State:** `posted` → `confirm`\
 > **Requires:** `04-post`
 

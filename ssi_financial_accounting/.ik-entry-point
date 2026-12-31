@@ -1,2 +1,3 @@
 account.bank.statement:bank_statement -- menu Bank Statements + grup bank_statement_*; alur rekonsiliasi bank
 account.bank.statement:cash_register -- menu Cash Registers + grup cash_register_*; alur buka/tutup kas
+account.account -- Accounts menu + group account_account_group are the users' entry point to the chart of accounts
