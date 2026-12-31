@@ -1,9 +1,9 @@
 # Reset to Processing — Cash Register
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Cash Registers\
-> **Actor:** user in group \_Cash Register — User*\
+> **Actor:** user in group _Cash Register — User_\
 > **State:** `confirm` → `posted`\
 > **Requires:** `05-validate`
 

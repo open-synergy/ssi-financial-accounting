@@ -11,6 +11,10 @@
     <xpath expr="." position="inside">
         <script
                 type="text/javascript"
+                src="/ssi_financial_accounting/static/tests/tours/account_account_tour.js"
+            />
+        <script
+                type="text/javascript"
                 src="/ssi_financial_accounting/static/tests/tours/account_bank_statement__bank_statement_tour.js"
             />
         <script

@@ -1,9 +1,9 @@
 # Print Bank Statement
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Bank Statements\
-> **Actor:** user in group \_Bank Statement — Viewer*\
+> **Actor:** user in group _Bank Statement — Viewer_\
 > **Requires:** `01-create`
 
 ## Pre-Condition

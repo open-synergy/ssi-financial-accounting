@@ -1,9 +1,9 @@
 # Reset to Processing — Bank Statement
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Bank Statements\
-> **Actor:** user in group \_Bank Statement — User*\
+> **Actor:** user in group _Bank Statement — User_\
 > **State:** `confirm` → `posted`\
 > **Requires:** `05-validate`
 

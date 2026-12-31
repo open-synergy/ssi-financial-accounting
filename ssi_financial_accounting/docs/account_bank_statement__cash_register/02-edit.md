@@ -1,9 +1,9 @@
 # Edit Cash Register
 
-> **Module:** ssi*financial_accounting\
+> **Module:** `ssi_financial_accounting`\
 > **Model:** `account.bank.statement`\
 > **Menu:** Financial Accounting > Bank & Cash > Cash Registers\
-> **Actor:** user in group \_Cash Register — User*\
+> **Actor:** user in group _Cash Register — User_\
 > **Requires:** `01-create`\
 > **Inline Actions:** `action_reload_policy_template` (Reload Template Policy)
 
