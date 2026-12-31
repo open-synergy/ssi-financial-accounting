@@ -37,18 +37,34 @@ class TestUiAccountAccount(HttpSavepointCase):
 
         AccountType = cls.env["account_type"]
         AccountType.create(
-            {"name": "Tour Account Type Create", "odoo_type_id": odoo_type.id}
+            {
+                "name": "Tour Account Type Create",
+                "code": "TATC",
+                "odoo_type_id": odoo_type.id,
+            }
         )
         type_before = AccountType.create(
-            {"name": "Tour Account Type Before", "odoo_type_id": odoo_type.id}
+            {
+                "name": "Tour Account Type Before",
+                "code": "TATB",
+                "odoo_type_id": odoo_type.id,
+            }
         )
         AccountType.create(
-            {"name": "Tour Account Type After", "odoo_type_id": odoo_type.id}
+            {
+                "name": "Tour Account Type After",
+                "code": "TATA",
+                "odoo_type_id": odoo_type.id,
+            }
         )
 
         CashFlowType = cls.env["cash_flow_type"]
-        CashFlowType.create({"name": "Tour Direct Flow", "kind": "direct"})
-        CashFlowType.create({"name": "Tour Indirect Flow", "kind": "indirect"})
+        CashFlowType.create(
+            {"name": "Tour Direct Flow", "code": "TDF", "kind": "direct"}
+        )
+        CashFlowType.create(
+            {"name": "Tour Indirect Flow", "code": "TIF", "kind": "indirect"}
+        )
 
         # Codes start with zeros so that the rows are on the first page of
         # the list, which is ordered by code.
