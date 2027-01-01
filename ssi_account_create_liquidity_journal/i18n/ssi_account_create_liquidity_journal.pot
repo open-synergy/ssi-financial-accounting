@@ -88,8 +88,3 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_account_create_liquidity_journal.field_account_wizard_create_liquidity_journal__liquidity_type
 msgid "Type"
 msgstr ""
-
-#. module: ssi_account_create_liquidity_journal
-#: model_terms:ir.ui.view,arch_db:ssi_account_create_liquidity_journal.wizard_create_liquidity_journal_view_form
-msgid "or"
-msgstr ""
