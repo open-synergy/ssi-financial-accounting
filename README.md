@@ -18,7 +18,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_account_account_m2o_configurator_mixin](ssi_account_account_m2o_configurator_mixin/) | 14.0.1.1.1 |  | account.account Many2one Configurator Mixin
+[ssi_account_account_m2o_configurator_mixin](ssi_account_account_m2o_configurator_mixin/) | 14.0.1.1.2 |  | account.account Many2one Configurator Mixin
 [ssi_account_create_liquidity_journal](ssi_account_create_liquidity_journal/) | 14.0.1.1.1 |  | Add Wizard to Create Liquidity Journal
 [ssi_account_journal_m2o_configurator_mixin](ssi_account_journal_m2o_configurator_mixin/) | 14.0.1.1.1 |  | account.journal Many2one Configurator Mixin
 [ssi_account_move_line_day_overdue](ssi_account_move_line_day_overdue/) | 14.0.1.2.1 |  | Account Move Line Days Overdue
