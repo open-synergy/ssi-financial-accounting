@@ -7,7 +7,14 @@ from odoo import fields, models
 from odoo.addons.ssi_decorator import ssi_decorator
 
 
-class MixinAccountJournalM2OConfigurator(models.AbstractModel):
+class MixinAccountJournalM2oConfigurator(models.AbstractModel):
+    """Configure which ``account.journal`` records a Many2one may offer.
+
+    Inherit this mixin on a configuration model (typically a document type)
+    to let users restrict the selectable journals manually, by domain or by
+    Python code.
+    """
+
     _name = "mixin.account_journal_m2o_configurator"
     _inherit = [
         "mixin.decorator",
@@ -34,6 +41,16 @@ class MixinAccountJournalM2OConfigurator(models.AbstractModel):
 
     @ssi_decorator.insert_on_form_view()
     def _account_journal_m2o_configurator_insert_form_element(self, view_arch):
+        """Insert the journal configurator group into the form view.
+
+        Runs through the ``ssi_decorator`` form view hook and only acts when
+        ``_account_journal_m2o_configurator_insert_form_element_ok`` is set;
+        the group is placed at
+        ``_account_journal_m2o_configurator_form_xpath``.
+
+        :param view_arch: form view architecture to extend
+        :return: the (possibly extended) view architecture
+        """
         # TODO
         template_xml = "ssi_account_journal_m2o_configurator_mixin."
         template_xml += "account_journal_m2o_configurator_template"

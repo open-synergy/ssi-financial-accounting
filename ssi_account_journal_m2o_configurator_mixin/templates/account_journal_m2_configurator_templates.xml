@@ -16,6 +16,7 @@
             <field
                 name="journal_python_code"
                 widget="ace"
+                options="{'mode': 'python'}"
                 attrs="{'invisible':[('journal_selection_method','!=','code')]}"
             />
         </group>

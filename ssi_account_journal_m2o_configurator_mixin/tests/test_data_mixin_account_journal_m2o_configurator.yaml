@@ -1,0 +1,26 @@
+scenarios:
+  - name: "Mixin abstract model is registered"
+    steps:
+      - step: "Find the mixin in the model registry"
+        action: "search"
+        model: "ir.model"
+        domain:
+          - ["model", "=", "mixin.account_journal_m2o_configurator"]
+        save_as: "mixin_model"
+        expect_count: 1
+
+  - name: "Mixin declares its configurator fields"
+    steps:
+      - step: "Find the four configurator fields of the mixin"
+        action: "search"
+        model: "ir.model.fields"
+        domain:
+          - ["model", "=", "mixin.account_journal_m2o_configurator"]
+          - - "name"
+            - "in"
+            - - "journal_selection_method"
+              - "journal_ids"
+              - "journal_domain"
+              - "journal_python_code"
+        save_as: "mixin_fields"
+        expect_count: 4
