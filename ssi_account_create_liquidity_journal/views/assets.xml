@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<template
+        id="assets_tests"
+        name="ssi_account_create_liquidity_journal assets tests"
+        inherit_id="web.assets_tests"
+    >
+    <xpath expr="." position="inside">
+        <script
+                type="text/javascript"
+                src="/ssi_account_create_liquidity_journal/static/tests/tours/account_wizard_create_liquidity_journal_tour.js"
+            />
+    </xpath>
+</template>
+</odoo>

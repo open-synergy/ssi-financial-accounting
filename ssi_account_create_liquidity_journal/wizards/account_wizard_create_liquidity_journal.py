@@ -5,7 +5,13 @@
 from odoo import fields, models
 
 
-class WizardCreateLiquidityJournal(models.TransientModel):
+class AccountWizardCreateLiquidityJournal(models.TransientModel):
+    """Wizard that creates cash or bank journals from accounts.
+
+    The accounts are the ones selected in the chart of accounts list. One
+    journal is created per account.
+    """
+
     _name = "account.wizard_create_liquidity_journal"
     _description = "Create Liquidity Journal"
 
@@ -27,10 +33,12 @@ class WizardCreateLiquidityJournal(models.TransientModel):
     )
 
     def action_confirm(self):
+        """Create the liquidity journals for the selected accounts."""
         for record in self:
             record._action_confirm()
 
     def _action_confirm(self):
+        """Create one journal for each account in ``active_ids``."""
         self.ensure_one()
         Account = self.env["account.account"]
         account_ids = self.env.context.get("active_ids", [])
@@ -39,11 +47,20 @@ class WizardCreateLiquidityJournal(models.TransientModel):
             self._create_liquidity_journal(account)
 
     def _create_liquidity_journal(self, account):
+        """Create the journal of one account.
+
+        :param account: ``account.account`` record to build the journal from.
+        """
         self.ensure_one()
         AccountJournal = self.env["account.journal"]
         AccountJournal.create(self._prepare_journal_data(account))
 
     def _prepare_journal_data(self, account):
+        """Prepare the values of the journal of one account.
+
+        :param account: ``account.account`` record to build the journal from.
+        :return: dictionary of ``account.journal`` values.
+        """
         self.ensure_one()
         payment_account = self.suspense_account_id
         code = str(account.id).ljust(4, "0")

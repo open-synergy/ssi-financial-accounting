@@ -12,10 +12,12 @@
     "application": False,
     "depends": [
         "account",
+        "web_tour",
     ],
     "data": [
-        "security/ir.model.access.csv",
-        "wizards/wizard_create_liquidity_journal.xml",
+        "security/ir_model_access/account_wizard_create_liquidity_journal.xml",
+        "wizards/account_wizard_create_liquidity_journal.xml",
+        "views/assets.xml",
     ],
     "demo": [],
 }
