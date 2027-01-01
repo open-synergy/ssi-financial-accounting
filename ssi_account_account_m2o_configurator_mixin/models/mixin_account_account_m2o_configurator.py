@@ -7,7 +7,13 @@ from odoo import fields, models
 from odoo.addons.ssi_decorator import ssi_decorator
 
 
-class MixinAccountAccountM2OConfigurator(models.AbstractModel):
+class MixinAccountAccountM2oConfigurator(models.AbstractModel):
+    """Configure which ``account.account`` records a document may select.
+
+    Inheriting models gain a selection method (manual list, domain or
+    Python code) together with the matching configuration fields.
+    """
+
     _name = "mixin.account_account_m2o_configurator"
     _inherit = [
         "mixin.decorator",
@@ -34,6 +40,14 @@ class MixinAccountAccountM2OConfigurator(models.AbstractModel):
 
     @ssi_decorator.insert_on_form_view()
     def _account_account_m2o_configurator_insert_form_element(self, view_arch):
+        """Insert the account configurator group into a form view.
+
+        The group is added only when the inheriting model enables
+        ``_account_account_m2o_configurator_insert_form_element_ok``.
+
+        :param view_arch: parsed arch of the form view being built
+        :return: the form view arch, extended when enabled
+        """
         # TODO
         template_xml = "ssi_account_account_m2o_configurator_mixin."
         template_xml += "account_account_m2o_configurator_template"
