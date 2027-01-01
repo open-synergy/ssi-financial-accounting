@@ -10,10 +10,12 @@
     "installable": True,
     "depends": [
         "ssi_financial_accounting",
+        "web_tour",
     ],
     "data": [
         "data/ir_cron_data.xml",
         "views/account_account_views.xml",
         "views/account_move_line_views.xml",
+        "views/assets.xml",
     ],
 }

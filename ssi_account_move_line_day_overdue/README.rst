@@ -6,6 +6,15 @@
 Account Move Line Days Overdue
 ==============================
 
+Work Instruction
+================
+
+Account
+-------
+
+* `Create Account <docs/account_account/01-create.html>`_
+* `Edit Account <docs/account_account/02-edit.html>`_
+
 
 Installation
 ============
