@@ -1,0 +1,184 @@
+scenarios:
+  - name: "Create a cash journal from an account"
+    steps:
+      - step: "Create liquidity account type"
+        action: "create"
+        model: "account.account.type"
+        save_as: "account_type"
+        values:
+          name: "Test Liquidity Type 01"
+          type: "liquidity"
+          internal_group: "asset"
+      - step: "Create cash account"
+        action: "create"
+        model: "account.account"
+        save_as: "cash_account"
+        values:
+          name: "Test Cash Account 01"
+          code: "TESTCASH01"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Create suspense account"
+        action: "create"
+        model: "account.account"
+        save_as: "suspense_account"
+        values:
+          name: "Test Suspense Account 01"
+          code: "TESTSUSP01"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Run the wizard on the cash account"
+        action: "wizard"
+        model: "account.wizard_create_liquidity_journal"
+        target: "cash_account"
+        values:
+          liquidity_type: "cash"
+          two_step: false
+          suspense_account_id: "REC: suspense_account.id"
+        method: "action_confirm"
+      - step: "The cash journal is created"
+        action: "search"
+        model: "account.journal"
+        domain:
+          - ["name", "=", "Test Cash Account 01"]
+          - ["type", "=", "cash"]
+        expect_count: 1
+        save_as: "journal"
+      - step: "The account is the default account of the journal"
+        action: "assert"
+        target: "journal"
+        asserts:
+          default_account_id:
+            type: "m2o"
+            expected: "REC: cash_account"
+
+  - name: "Create a bank journal with two-step reconciliation"
+    steps:
+      - step: "Create liquidity account type"
+        action: "create"
+        model: "account.account.type"
+        save_as: "account_type"
+        values:
+          name: "Test Liquidity Type 02"
+          type: "liquidity"
+          internal_group: "asset"
+      - step: "Create cash account"
+        action: "create"
+        model: "account.account"
+        save_as: "cash_account"
+        values:
+          name: "Test Cash Account 02"
+          code: "TESTCASH02"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Create suspense account"
+        action: "create"
+        model: "account.account"
+        save_as: "suspense_account"
+        values:
+          name: "Test Suspense Account 02"
+          code: "TESTSUSP02"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Run the wizard on the cash account"
+        action: "wizard"
+        model: "account.wizard_create_liquidity_journal"
+        target: "cash_account"
+        values:
+          liquidity_type: "bank"
+          two_step: true
+          suspense_account_id: "REC: suspense_account.id"
+        method: "action_confirm"
+      - step: "The bank journal is created"
+        action: "search"
+        model: "account.journal"
+        domain:
+          - ["name", "=", "Test Cash Account 02"]
+          - ["type", "=", "bank"]
+        expect_count: 1
+        save_as: "journal"
+      - step: "Outstanding payments use the suspense account"
+        action: "assert"
+        target: "journal"
+        asserts:
+          payment_debit_account_id:
+            type: "m2o"
+            expected: "REC: suspense_account"
+          payment_credit_account_id:
+            type: "m2o"
+            expected: "REC: suspense_account"
+
+  - name: "No selected account creates no journal"
+    steps:
+      - step: "Create liquidity account type"
+        action: "create"
+        model: "account.account.type"
+        save_as: "account_type"
+        values:
+          name: "Test Liquidity Type 03"
+          type: "liquidity"
+          internal_group: "asset"
+      - step: "Create cash account"
+        action: "create"
+        model: "account.account"
+        save_as: "cash_account"
+        values:
+          name: "Test Cash Account 03"
+          code: "TESTCASH03"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Create suspense account"
+        action: "create"
+        model: "account.account"
+        save_as: "suspense_account"
+        values:
+          name: "Test Suspense Account 03"
+          code: "TESTSUSP03"
+          user_type_id: "REC: account_type.id"
+          reconcile: false
+      - step: "Create a marker journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "marker"
+        values:
+          name: "Marker Journal"
+          code: "MRK03"
+          type: "general"
+      - step: "Create the wizard without active_ids"
+        action: "create"
+        model: "account.wizard_create_liquidity_journal"
+        save_as: "wizard"
+        values:
+          liquidity_type: "cash"
+          two_step: false
+          suspense_account_id: "REC: suspense_account.id"
+      - step: "Confirm the wizard"
+        action: "call"
+        target: "wizard"
+        method: "action_confirm"
+      - step: "No journal is created after the marker"
+        action: "search"
+        model: "account.journal"
+        domain:
+          - ["id", ">", "REC: marker.id"]
+        expect_count: 0
+        save_as: "new_journals"
+
+  - name: "A user who cannot create journals cannot run the wizard"
+    steps:
+      - step: "Create a plain internal user"
+        action: "create"
+        model: "res.users"
+        save_as: "plain_user"
+        values:
+          name: "Plain Liquidity User"
+          login: "plain_liquidity_user"
+          groups_id: "EVAL: [(6, 0, [env.ref('base.group_user').id])]"
+      - step: "Creating the wizard is refused"
+        action: "create"
+        model: "account.wizard_create_liquidity_journal"
+        as_user: "REC: plain_user"
+        values:
+          liquidity_type: "cash"
+        expect_error:
+          type: "AccessError"

@@ -1,5 +1,2 @@
-# Copyright 2022 OpenSynergy Indonesia
-# Copyright 2022 PT. Simetri Sinergi Indonesia
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-
-from . import test_ssi_account_create_liquidity_journal  # noqa: F401
+from . import test_ssi_account_create_liquidity_journal
+from . import test_ui_account_wizard_create_liquidity_journal

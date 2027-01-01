@@ -7,6 +7,11 @@ Add Wizard to Create Liquidity Journal
 ======================================
 
 
+Work Instruction
+================
+
+* `Create Liquidity Journal <docs/account_wizard_create_liquidity_journal/index.html>`_
+
 Installation
 ============
 
