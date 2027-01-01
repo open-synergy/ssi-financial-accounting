@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-financial-"
+"accounting-14/ssi_account_create_liquidity_journal/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_account_create_liquidity_journal
 #: model:ir.model.fields.selection,name:ssi_account_create_liquidity_journal.selection__account_wizard_create_liquidity_journal__liquidity_type__bank
@@ -88,9 +89,4 @@ msgstr ""
 #. module: ssi_account_create_liquidity_journal
 #: model:ir.model.fields,field_description:ssi_account_create_liquidity_journal.field_account_wizard_create_liquidity_journal__liquidity_type
 msgid "Type"
-msgstr ""
-
-#. module: ssi_account_create_liquidity_journal
-#: model_terms:ir.ui.view,arch_db:ssi_account_create_liquidity_journal.wizard_create_liquidity_journal_view_form
-msgid "or"
 msgstr ""
